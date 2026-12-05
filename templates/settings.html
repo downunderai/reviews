@@ -6,64 +6,92 @@
     <title>Customize — {{ business.name }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; background: #f8fafc; margin: 0; padding: 40px 20px; }
-        .container { max-width: 520px; margin: 0 auto; background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-        h1 { margin-bottom: 8px; font-size: 22px; }
-        .subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
-        label { display: block; font-size: 13px; font-weight: 500; margin: 16px 0 6px; color: #444; }
-        input, select { width: 100%; padding: 12px; border: 1px solid #e5e5e5; border-radius: 10px; font-size: 15px; font-family: inherit; }
-        .platform-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
-        .platform-row input { flex: 1; }
-        .platform-row input:first-child { flex: 0 0 140px; }
-        button.add { background: #f0f0f0; color: #333; width: auto; padding: 8px 16px; margin-top: 8px; font-size: 14px; }
-        button.save { width: 100%; padding: 14px; background: {{ business.accent_color }}; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; margin-top: 24px; cursor: pointer; }
-        a { color: #666; text-decoration: none; font-size: 14px; }
-        .remove { background: none; border: none; color: #999; cursor: pointer; font-size: 18px; padding: 0 8px; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f5f7; margin: 0; padding: 0; }
+        .layout { display: grid; grid-template-columns: 420px 1fr; min-height: 100vh; }
+        .editor { background: white; padding: 32px 28px; border-right: 1px solid #eee; overflow-y: auto; }
+        .preview-pane { display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #f8f9fb; }
+        .phone { width: 340px; background: white; border-radius: 28px; box-shadow: 0 12px 40px rgba(0,0,0,0.12); overflow: hidden; border: 8px solid #111; }
+        .phone-inner { padding: 28px 20px; text-align: center; min-height: 520px; }
+        .logo-preview { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; background: #eee; }
+        .biz-name { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+        .stars { font-size: 36px; letter-spacing: 4px; margin: 16px 0; color: #f5b301; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        .subtitle { color: #666; font-size: 13px; margin-bottom: 20px; }
+        label { display: block; font-size: 12px; font-weight: 500; margin: 14px 0 5px; color: #444; }
+        input { width: 100%; padding: 11px; border: 1px solid #e5e5e5; border-radius: 10px; font-size: 14px; font-family: inherit; }
+        button.save { width: 100%; padding: 13px; background: #111; color: white; border: none; border-radius: 10px; font-weight: 600; margin-top: 20px; cursor: pointer; }
+        a.back { color: #666; text-decoration: none; font-size: 13px; display: inline-block; margin-bottom: 16px; }
+        .preview-label { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #999; }
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; }
+            .preview-pane { order: -1; padding: 20px; }
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a href="/dashboard/{{ business.slug }}">← Back to dashboard</a>
-        <h1>Customize your page</h1>
-        <p class="subtitle">Add as many review platforms as you use</p>
+    <div class="layout">
+        <div class="editor">
+            <a href="/dashboard/{{ business.slug }}" class="back">← Dashboard</a>
+            <h1>Customize</h1>
+            <p class="subtitle">Edit it live, see it instantly</p>
 
-        <form method="POST" id="settingsForm">
-            <label>Business name</label>
-            <input type="text" name="name" value="{{ business.name }}" required>
+            <form method="POST">
+                <label>Business name</label>
+                <input type="text" name="name" id="nameInput" value="{{ business.name }}" required>
 
-            <label>Accent color</label>
-            <input type="color" name="accent_color" value="{{ business.accent_color }}">
+                <label>Accent color</label>
+                <input type="color" name="accent_color" id="colorInput" value="{{ business.accent_color }}">
 
-            <label>Logo URL (optional)</label>
-            <input type="url" name="logo_url" value="{{ business.logo_url or '' }}" placeholder="https://...">
+                <label>Logo URL</label>
+                <input type="url" name="logo_url" id="logoInput" value="{{ business.logo_url or '' }}" placeholder="https://...">
 
-            <label style="margin-top: 28px;">Review platforms</label>
-            <div id="platforms">
-                {% for name, url in platforms.items() %}
-                <div class="platform-row">
-                    <input type="text" name="platform_name" value="{{ name }}" placeholder="google">
-                    <input type="url" name="platform_url" value="{{ url }}" placeholder="https://...">
-                    <button type="button" class="remove" onclick="this.parentElement.remove()">×</button>
+                <button type="submit" class="save">Save changes</button>
+            </form>
+        </div>
+
+        <div class="preview-pane">
+            <div class="preview-label">Live preview</div>
+            <div class="phone">
+                <div class="phone-inner" id="preview">
+                    <img id="prevLogo" class="logo-preview" src="{{ business.logo_url or '' }}" style="{{ 'display:none' if not business.logo_url else '' }}">
+                    <div class="biz-name" id="prevName">{{ business.name }}</div>
+                    <div style="font-size:13px;color:#888;margin-bottom:8px;">How was your experience?</div>
+                    <div class="stars">★★★★★</div>
+                    <div style="font-size:13px;color:#aaa;">Leave private feedback</div>
                 </div>
-                {% endfor %}
             </div>
-            <button type="button" class="add" onclick="addPlatform()">+ Add platform</button>
-
-            <button type="submit" class="save">Save changes</button>
-        </form>
+        </div>
     </div>
 
     <script>
-        function addPlatform() {
-            const div = document.createElement('div');
-            div.className = 'platform-row';
-            div.innerHTML = `
-                <input type="text" name="platform_name" placeholder="google, facebook, trustpilot...">
-                <input type="url" name="platform_url" placeholder="https://...">
-                <button type="button" class="remove" onclick="this.parentElement.remove()">×</button>
-            `;
-            document.getElementById('platforms').appendChild(div);
-        }
+        const nameInput = document.getElementById('nameInput');
+        const colorInput = document.getElementById('colorInput');
+        const logoInput = document.getElementById('logoInput');
+        const prevName = document.getElementById('prevName');
+        const prevLogo = document.getElementById('prevLogo');
+        const preview = document.getElementById('preview');
+
+        nameInput.addEventListener('input', () => {
+            prevName.textContent = nameInput.value || 'Your Business';
+        });
+
+        colorInput.addEventListener('input', () => {
+            preview.style.setProperty('--accent', colorInput.value);
+            document.querySelector('.stars').style.color = colorInput.value;
+        });
+
+        logoInput.addEventListener('input', () => {
+            if (logoInput.value) {
+                prevLogo.src = logoInput.value;
+                prevLogo.style.display = 'block';
+            } else {
+                prevLogo.style.display = 'none';
+            }
+        });
+
+        // Initial color
+        document.querySelector('.stars').style.color = colorInput.value;
     </script>
 </body>
 </html>
