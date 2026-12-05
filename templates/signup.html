@@ -36,7 +36,7 @@
             <input type="text" name="name" required placeholder="Your Business Name">
 
             <label>Your URL</label>
-            <input type="text" name="slug" required placeholder="yourbusiness" pattern="[a-zA-Z0-9_-]+" oninput="document.getElementById('preview').textContent = this.value.toLowerCase() || 'yourbusiness'">
+            <input type="text" name="slug" required placeholder="yourbusiness" pattern="[a-zA-Z0-9_-]+" value="{{ request.args.get('slug', '') }}" oninput="document.getElementById('preview').textContent = this.value.toLowerCase() || 'yourbusiness'">
             <div class="slug-preview">yourdomain.com/<span id="preview">yourbusiness</span></div>
 
             <label>Email</label>
