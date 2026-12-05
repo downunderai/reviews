@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business.name }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 48px 20px 40px;
+            color: #1a1a1a;
+        }
+        .page {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: {{ business.accent_color }};
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
+        }
+        .tagline {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        .star {
+            font-size: 48px;
+            cursor: pointer;
+            color: #e5e5e5;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            line-height: 1;
+        }
+        .star.active {
+            color: #f4b400;
+            transform: scale(1.1);
+        }
+        .star:hover {
+            color: #f4b400;
+            transform: scale(1.15);
+        }
+        .form-section {
+            text-align: left;
+        }
+        textarea, input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1.5px solid #eee;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: inherit;
+            margin-bottom: 12px;
+            background: #fafafa;
+            transition: all 0.2s;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: {{ business.accent_color }};
+            background: #fff;
+            box-shadow: 0 0 0 3px {{ business.accent_color }}15;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px dashed #e5e5e5;
+            border-radius: 14px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            color: #888;
+            background: #fafafa;
+        }
+        .checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 8px 0 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.45;
+        }
+        .checkbox input {
+            margin-top: 2px;
+            accent-color: {{ business.accent_color }};
+            width: 18px;
+            height: 18px;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: {{ business.accent_color }};
+            color: white;
+            transition: all 0.2s;
+            letter-spacing: -0.2px;
+        }
+        button:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .footer-note {
+            margin-top: 28px;
+            font-size: 13px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="avatar">
+            {% if business.logo_url %}
+                <img src="{{ business.logo_url }}" alt="{{ business.name }}">
+            {% else %}
+                {{ business.name[0] }}
+            {% endif %}
+        </div>
+        <h1>{{ business.name }}</h1>
+        <p class="tagline">How was your experience?</p>
+
+        <form method="POST" action="/{{ business.slug }}/submit" enctype="multipart/form-data" id="feedbackForm">
+            <div class="stars" id="stars">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <input type="hidden" name="rating" id="rating" value="0" required>
+
+            <div class="form-section">
+                <textarea name="comment" placeholder="Share your experience..."></textarea>
+
+                <input type="text" name="name" placeholder="Your name">
+                <input type="email" name="email" placeholder="Email">
+                <input type="tel" name="phone" placeholder="Phone">
+
+                <input type="file" name="photo" accept="image/*">
+
+                <label class="checkbox">
+                    <input type="checkbox" name="marketing_permission">
+                    <span>I give {{ business.name }} permission to share this feedback publicly on their website or social media.</span>
+                </label>
+
+                <button type="submit">Submit Feedback</button>
+            </div>
+        </form>
+
+        <p class="footer-note">Sent privately to {{ business.name }}</p>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll('.star');
+        const ratingInput = document.getElementById('rating');
+        let current = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                current = parseInt(star.dataset.value);
+                ratingInput.value = current;
+                stars.forEach((s, i) => s.classList.toggle('active', i < current));
+            });
+            star.addEventListener('mouseenter', () => {
+                const val = parseInt(star.dataset.value);
+                stars.forEach((s, i) => s.classList.toggle('active', i < val));
+            });
+        });
+        document.getElementById('stars').addEventListener('mouseleave', () => {
+            stars.forEach((s, i) => s.classList.toggle('active', i < current));
+        });
+
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            if (!ratingInput.value || ratingInput.value === '0') {
+                e.preventDefault();
+                alert('Please select a star rating.');
+            }
+        });
+    </script>
+</body>
+</html>

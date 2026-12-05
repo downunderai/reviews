@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create your page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; margin: 0; padding: 40px 20px; }
+        .container { max-width: 420px; margin: 0 auto; background: white; padding: 36px 28px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        h1 { margin-bottom: 8px; font-size: 24px; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 24px; }
+        label { display: block; font-size: 13px; font-weight: 500; margin: 14px 0 6px; color: #444; }
+        input { width: 100%; padding: 13px; border: 1px solid #e5e5e5; border-radius: 10px; font-size: 15px; font-family: inherit; }
+        .slug-preview { font-size: 13px; color: #888; margin-top: 4px; }
+        button { width: 100%; padding: 14px; background: #005841; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; margin-top: 20px; cursor: pointer; }
+        .flash { background: #fff3cd; color: #856404; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+        a { color: #1a73e8; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create your page</h1>
+        <p class="subtitle">Choose a unique URL for your review page</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Business name</label>
+            <input type="text" name="name" required placeholder="Your Business Name">
+
+            <label>Your URL</label>
+            <input type="text" name="slug" required placeholder="yourbusiness" pattern="[a-zA-Z0-9_-]+" oninput="document.getElementById('preview').textContent = this.value.toLowerCase() || 'yourbusiness'">
+            <div class="slug-preview">yourdomain.com/<span id="preview">yourbusiness</span></div>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required minlength="6">
+
+            <button type="submit">Create page</button>
+        </form>
+        <p style="text-align:center; margin-top:20px;"><a href="/login">Already have an account? Log in</a></p>
+    </div>
+</body>
+</html>

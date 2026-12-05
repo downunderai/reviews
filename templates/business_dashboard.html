@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business.name }} — Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; margin: 0; padding: 24px; color: #1a1a1a; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        h1 { font-size: 24px; margin: 0; }
+        .actions a { margin-left: 12px; color: #1a73e8; text-decoration: none; font-size: 14px; font-weight: 500; }
+        .insights { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
+        .insight { background: white; padding: 16px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+        .insight .value { font-size: 24px; font-weight: 700; color: {{ business.accent_color }}; }
+        .insight .label { font-size: 12px; color: #666; margin-top: 4px; }
+        .card { background: white; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+        .rating { color: #f4b400; font-size: 18px; font-weight: 600; }
+        .status { font-size: 11px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status.new { background: #fff3cd; color: #856404; }
+        .status.in_progress { background: #cce5ff; color: #004085; }
+        .status.resolved { background: #d4edda; color: #155724; }
+        .status.closed { background: #e2e3e5; color: #383d41; }
+        .meta { font-size: 13px; color: #777; margin: 6px 0; }
+        .comment { margin: 10px 0; padding: 12px; background: #f8f9fa; border-radius: 8px; font-size: 14px; }
+        .badges { margin: 8px 0; }
+        .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 10px; margin-right: 6px; }
+        .badge.permission { background: #d4edda; color: #155724; }
+        .badge.requested { background: #cce5ff; color: #004085; }
+        form.inline { display: inline; margin-right: 8px; }
+        select, button, input[type="text"] { padding: 6px 10px; border-radius: 6px; border: 1px solid #ddd; font-size: 13px; font-family: inherit; }
+        button { background: {{ business.accent_color }}; color: white; border: none; cursor: pointer; }
+        button.secondary { background: #1a73e8; }
+        .notes { width: 100%; margin-top: 8px; padding: 8px; border-radius: 6px; border: 1px solid #eee; font-size: 13px; }
+        .empty { text-align: center; color: #888; padding: 40px; }
+        a.back { color: #666; text-decoration: none; font-size: 14px; }
+        .message-box { background: #f0f7ff; border: 1px solid #cce5ff; border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 14px; display: none; }
+        .message-box textarea { width: 100%; height: 90px; margin: 8px 0; padding: 8px; border-radius: 6px; border: 1px solid #ddd; font-family: inherit; }
+    </style>
+</head>
+<body>
+    <a class="back" href="/dashboard">← All businesses</a>
+    <div class="header">
+        <h1>{{ business.name }}</h1>
+        <div class="actions">
+            <a href="/{{ business.slug }}" target="_blank">View public page</a>
+            <a href="/dashboard/{{ business.slug }}/settings">Customize</a>
+        </div>
+    </div>
+
+    <div class="insights">
+        <div class="insight"><div class="value">{{ total }}</div><div class="label">Total feedback</div></div>
+        <div class="insight"><div class="value">{{ avg_rating }}</div><div class="label">Avg rating</div></div>
+        <div class="insight"><div class="value">{{ high_ratings }}</div><div class="label">4–5 star</div></div>
+        <div class="insight"><div class="value">{{ low_ratings }}</div><div class="label">1–3 star</div></div>
+        <div class="insight"><div class="value">{{ open_issues }}</div><div class="label">Open issues</div></div>
+        <div class="insight"><div class="value">{{ resolved_count }}</div><div class="label">Resolved</div></div>
+        <div class="insight"><div class="value">{{ with_permission }}</div><div class="label">Can share</div></div>
+    </div>
+
+    {% if feedbacks %}
+        {% for f in feedbacks %}
+        <div class="card">
+            <div class="header-row">
+                <div class="rating">{% for i in range(f.rating) %}★{% endfor %}</div>
+                <span class="status {{ f.status }}">{{ f.status }}</span>
+            </div>
+            <div class="meta">
+                {{ f.created_at.strftime('%d %b %Y, %H:%M') }}
+                {% if f.customer_name %} · {{ f.customer_name }}{% endif %}
+                {% if f.customer_email %} · {{ f.customer_email }}{% endif %}
+                {% if f.customer_phone %} · {{ f.customer_phone }}{% endif %}
+            </div>
+            {% if f.comment %}<div class="comment">{{ f.comment }}</div>{% endif %}
+            {% if f.photo_filename %}<img src="/static/uploads/{{ f.photo_filename }}" style="max-width:180px; border-radius:8px; margin:8px 0;">{% endif %}
+            <div class="badges">
+                {% if f.marketing_permission %}<span class="badge permission">✓ Can share</span>{% endif %}
+                {% if f.public_requested %}<span class="badge requested">Public requested</span>{% endif %}
+            </div>
+
+            <form class="inline" method="POST" action="/update_status/{{ f.id }}">
+                <select name="status">
+                    <option value="new" {% if f.status == 'new' %}selected{% endif %}>New</option>
+                    <option value="in_progress" {% if f.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                    <option value="resolved" {% if f.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                    <option value="closed" {% if f.status == 'closed' %}selected{% endif %}>Closed</option>
+                </select>
+                <input type="text" name="notes" placeholder="Internal notes..." value="{{ f.internal_notes or '' }}" style="width:160px;">
+                <input type="text" name="resolution_action" placeholder="Action taken..." value="{{ f.resolution_action or '' }}" style="width:160px;">
+                <button type="submit">Update</button>
+            </form>
+            {% if f.resolved_at %}
+            <div class="meta" style="margin-top:6px;">Resolved {{ f.resolved_at.strftime('%d %b %Y') }}</div>
+            {% endif %}
+            {% if f.resolution_action %}
+            <div class="meta">Action: {{ f.resolution_action }}</div>
+            {% endif %}
+
+            {% if f.rating >= 4 and not f.public_requested and platforms %}
+            <button class="secondary" onclick="showMessage({{ f.id }}, '{{ f.customer_name or "there" }}')">Request Public Review</button>
+            <div id="msg-{{ f.id }}" class="message-box">
+                <strong>Choose platform and copy message:</strong>
+                <select id="plat-{{ f.id }}" onchange="updateMessage({{ f.id }})" style="margin: 8px 0; width: 100%;">
+                    {% for name, url in platforms.items() %}
+                    <option value="{{ url }}" data-name="{{ name }}">{{ name|title }}</option>
+                    {% endfor %}
+                </select>
+                <textarea id="text-{{ f.id }}" readonly></textarea>
+                <button onclick="copyMessage({{ f.id }})">Copy Message</button>
+                <form method="POST" action="/request_public/{{ f.id }}" style="display:inline;"><button type="submit">Mark Requested</button></form>
+            </div>
+            {% endif %}
+
+            {% if f.marketing_permission and f.comment %}
+            <button class="secondary" style="margin-left:8px;" onclick="generateCard({{ f.id }}, '{{ f.customer_name or '' }}', `{{ f.comment|replace('`', '')|replace('\n', ' ') }}`, {{ f.rating }})">Testimonial Card</button>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">No feedback yet. Share your link: /{{ business.slug }}</div>
+    {% endif %}
+
+    <script>
+        function showMessage(id, customerName) {
+            const box = document.getElementById('msg-' + id);
+            box.style.display = 'block';
+            const select = document.getElementById('plat-' + id);
+            updateMessage(id, customerName);
+            select.onchange = () => updateMessage(id, customerName);
+        }
+        function updateMessage(id, customerName) {
+            const select = document.getElementById('plat-' + id);
+            const text = document.getElementById('text-' + id);
+            if (!select || !select.value) return;
+            const url = select.value;
+            const platform = select.options[select.selectedIndex].dataset.name || 'the review site';
+            text.value = `Hi ${customerName},\n\nThanks so much for the great feedback! If you have a moment, we'd really appreciate it if you could share your experience on ${platform}:\n${url}\n\nThank you!`;
+        }
+        function copyMessage(id) {
+            const text = document.getElementById('text-' + id);
+            text.select();
+            document.execCommand('copy');
+            alert('Message copied!');
+        }
+        function generateCard(id, name, comment, rating) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 800;
+            canvas.height = 500;
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 800, 500);
+            
+            // Accent bar
+            ctx.fillStyle = '{{ business.accent_color }}';
+            ctx.fillRect(0, 0, 8, 500);
+            
+            // Stars
+            ctx.fillStyle = '#f4b400';
+            ctx.font = 'bold 36px Inter, sans-serif';
+            ctx.fillText('★'.repeat(rating), 40, 80);
+            
+            // Quote
+            ctx.fillStyle = '#1a1a1a';
+            ctx.font = '24px Inter, sans-serif';
+            const words = comment.split(' ');
+            let line = '';
+            let y = 160;
+            for (let word of words) {
+                const test = line + word + ' ';
+                if (ctx.measureText(test).width > 700) {
+                    ctx.fillText(line, 40, y);
+                    line = word + ' ';
+                    y += 36;
+                } else {
+                    line = test;
+                }
+            }
+            ctx.fillText(line, 40, y);
+            
+            // Name
+            ctx.fillStyle = '#666';
+            ctx.font = '18px Inter, sans-serif';
+            ctx.fillText('— ' + (name || 'Customer'), 40, y + 60);
+            
+            // Business
+            ctx.fillStyle = '{{ business.accent_color }}';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText('{{ business.name }}', 40, 460);
+            
+            // Download
+            const link = document.createElement('a');
+            link.download = 'testimonial.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>

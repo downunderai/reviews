@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; margin: 0; padding: 24px; }
+        h1 { margin-bottom: 8px; }
+        .stats { display: flex; gap: 16px; margin: 20px 0 28px; }
+        .stat { background: white; padding: 16px 20px; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+        .stat .value { font-size: 28px; font-weight: 700; color: #005841; }
+        .stat .label { font-size: 13px; color: #666; }
+        .card { background: white; border-radius: 12px; padding: 16px 20px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .card a { color: #1a73e8; text-decoration: none; font-weight: 500; }
+        .meta { font-size: 13px; color: #888; }
+        a.logout { color: #666; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <a class="logout" href="/logout">Log out</a>
+    <h1>Admin Dashboard</h1>
+    <div class="stats">
+        <div class="stat"><div class="value">{{ total_businesses }}</div><div class="label">Businesses</div></div>
+        <div class="stat"><div class="value">{{ total_feedback }}</div><div class="label">Total feedback</div></div>
+    </div>
+
+    <h2 style="font-size:18px; margin-bottom:12px;">All businesses</h2>
+    {% for b in businesses %}
+    <div class="card">
+        <div>
+            <strong>{{ b.name }}</strong>
+            <div class="meta">/{{ b.slug }} · {{ b.email }} · {{ b.feedbacks|length }} feedback</div>
+        </div>
+        <a href="/dashboard/{{ b.slug }}">View</a>
+    </div>
+    {% else %}
+    <p style="color:#888;">No businesses yet.</p>
+    {% endfor %}
+</body>
+</html>
