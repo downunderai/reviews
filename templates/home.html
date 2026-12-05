@@ -7,165 +7,93 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; color: #0f172a; line-height: 1.5; }
-        .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; max-width: 1120px; margin: 0 auto; }
-        .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.4px; }
-        .nav-links { display: flex; align-items: center; gap: 24px; }
-        .nav-links a { text-decoration: none; color: #0f172a; font-weight: 500; font-size: 14.5px; }
-        .nav-links .cta { background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px; }
-        .hero { text-align: center; padding: 80px 20px 60px; max-width: 720px; margin: 0 auto; }
-        .hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -2px; line-height: 1.02; margin-bottom: 16px; }
-        .hero .sub { font-size: 18px; color: #475569; margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
-        .claim { display: flex; max-width: 480px; margin: 0 auto 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 6px; }
-        .claim .prefix { padding: 0 14px; color: #64748b; font-size: 14.5px; display: flex; align-items: center; white-space: nowrap; }
-        .claim input { flex: 1; border: none; background: transparent; font-size: 16px; padding: 12px 8px; outline: none; font-family: inherit; }
-        .claim button { background: #0f172a; color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-weight: 600; cursor: pointer; }
-        .note { font-size: 13px; color: #64748b; }
-        .section { padding: 72px 20px; max-width: 1080px; margin: 0 auto; }
-        .section h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.6px; text-align: center; margin-bottom: 8px; }
-        .lead { text-align: center; color: #64748b; font-size: 16px; max-width: 480px; margin: 0 auto 40px; }
-        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-        .step { background: #f8fafc; border-radius: 16px; padding: 28px 24px; }
-        .step-num { width: 32px; height: 32px; background: #0f172a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
-        .step h3 { font-size: 16px; margin-bottom: 6px; }
-        .step p { font-size: 14px; color: #64748b; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-        .feat { background: #f8fafc; border-radius: 14px; padding: 24px; }
-        .feat h3 { font-size: 15.5px; margin-bottom: 6px; }
-        .feat p { font-size: 14px; color: #64748b; }
-        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-        .plan { background: #f8fafc; border-radius: 16px; padding: 32px 28px; }
-        .plan.pro { background: #0f172a; color: #fff; }
-        .plan h3 { font-size: 17px; }
-        .plan .price { font-size: 40px; font-weight: 700; margin: 8px 0 2px; }
-        .plan .per { font-size: 14px; opacity: 0.7; margin-bottom: 20px; }
-        .plan ul { list-style: none; font-size: 14px; }
-        .plan li { padding: 7px 0; }
-        .plan .btn { display: block; text-align: center; margin-top: 24px; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: 600; background: #0f172a; color: #fff; }
-        .plan.pro .btn { background: #fff; color: #0f172a; }
-        .footer { text-align: center; padding: 48px 20px; color: #94a3b8; font-size: 13px; }
-        @media (max-width: 640px) {
-            .hero h1 { font-size: 40px; }
-            .claim { flex-direction: column; }
-            .claim .prefix { padding: 8px 12px 0; }
-            .nav-links { gap: 16px; }
-        }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: #0a0a0a; }
+        .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; max-width: 1200px; margin: 0 auto; }
+        .logo { font-weight: 700; font-size: 22px; }
+        .nav a { text-decoration: none; color: #0a0a0a; font-weight: 500; margin-left: 28px; }
+        .hero { text-align: center; padding: 100px 20px 80px; background: linear-gradient(180deg, #fafafa 0%, #fff 100%); }
+        .hero h1 { font-size: 64px; font-weight: 800; letter-spacing: -2.5px; line-height: 0.95; margin-bottom: 16px; }
+        .hero p { font-size: 19px; color: #444; max-width: 480px; margin: 0 auto 36px; }
+        .claim { display: flex; max-width: 500px; margin: 0 auto; background: white; border: 1px solid #e5e5e5; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); padding: 6px; }
+        .claim span { padding: 0 16px; color: #888; display: flex; align-items: center; font-size: 15px; }
+        .claim input { flex: 1; border: none; font-size: 16px; padding: 14px 8px; outline: none; }
+        .claim button { background: #0a0a0a; color: white; border: none; padding: 14px 28px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+        .section h2 { font-size: 36px; font-weight: 700; text-align: center; margin-bottom: 48px; }
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .step { text-align: center; padding: 32px 24px; background: #fafafa; border-radius: 16px; }
+        .step-icon { width: 48px; height: 48px; background: #0a0a0a; color: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-weight: 700; }
+        .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .plan { border: 1px solid #eee; border-radius: 16px; padding: 32px; }
+        .plan.pro { background: #0a0a0a; color: white; border: none; }
+        .plan .price { font-size: 42px; font-weight: 700; margin: 8px 0 20px; }
+        .plan a { display: block; text-align: center; background: #0a0a0a; color: white; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-top: 20px; }
+        .plan.pro a { background: white; color: #0a0a0a; }
+        @media (max-width: 768px) { .steps, .pricing { grid-template-columns: 1fr; } .hero h1 { font-size: 42px; } }
     </style>
 </head>
 <body>
     <nav class="nav">
         <div class="logo">reevue</div>
-        <div class="nav-links">
+        <div>
             <a href="/login">Log in</a>
-            <a href="/signup" class="cta">Get started free</a>
+            <a href="/signup">Get started</a>
         </div>
     </nav>
 
     <section class="hero">
         <h1>One link for<br>customer feedback.</h1>
-        <p class="sub">Share a clean page. Collect private feedback. Turn the good ones into public reviews and testimonials.</p>
+        <p>Claim your page. Share it anywhere. Collect private feedback and turn the good ones into public reviews.</p>
         <form class="claim" action="/signup" method="GET">
-            <span class="prefix">reevue.com/</span>
+            <span>reevue.com/</span>
             <input type="text" name="slug" placeholder="yourbusiness" required>
-            <button type="submit">Claim</button>
+            <button type="submit">Claim free</button>
         </form>
-        <div class="note">Free to start · No credit card required</div>
     </section>
 
     <section class="section">
         <h2>How it works</h2>
-        <p class="lead">Three steps. That’s it.</p>
         <div class="steps">
             <div class="step">
-                <div class="step-num">1</div>
+                <div class="step-icon">1</div>
                 <h3>Share your link</h3>
-                <p>Add it to receipts, texts, emails, QR codes, or your bio.</p>
+                <p>Email, SMS, QR, or bio.</p>
             </div>
             <div class="step">
-                <div class="step-num">2</div>
-                <h3>Customers tell you privately</h3>
-                <p>Honest feedback lands with you first — not on a public wall.</p>
+                <div class="step-icon">2</div>
+                <h3>Get private feedback</h3>
+                <p>Customers tell you first.</p>
             </div>
             <div class="step">
-                <div class="step-num">3</div>
-                <h3>Fix fast or share the love</h3>
-                <p>Resolve issues quietly or turn praise into testimonials.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" style="padding-top: 20px;">
-        <h2>Built for real businesses</h2>
-        <p class="lead">Simple enough to share today. Useful enough to protect your reputation.</p>
-        <div class="features">
-            <div class="feat">
-                <h3>Your own unique link</h3>
-                <p>One link for every channel — email, SMS, QR, or social.</p>
-            </div>
-            <div class="feat">
-                <h3>Private feedback first</h3>
-                <p>See what customers really think before anything goes public.</p>
-            </div>
-            <div class="feat">
-                <h3>Public reviews, anytime</h3>
-                <p>Google, Facebook, Trustpilot — always one tap away.</p>
-            </div>
-            <div class="feat">
-                <h3>Testimonial cards</h3>
-                <p>Turn approved feedback into clean images you can post.</p>
+                <div class="step-icon">3</div>
+                <h3>Fix or share</h3>
+                <p>Resolve issues or create testimonials.</p>
             </div>
         </div>
     </section>
 
     <section class="section">
         <h2>Simple pricing</h2>
-        <p class="lead">Start free. Upgrade when you need more.</p>
         <div class="pricing">
             <div class="plan">
                 <h3>Free</h3>
                 <div class="price">$0</div>
-                <div class="per">forever</div>
-                <ul>
-                    <li>1 feedback link</li>
-                    <li>Basic branding</li>
-                    <li>Private inbox</li>
-                    <li>QR code</li>
-                    <li>50 responses / month</li>
-                </ul>
-                <a href="/signup" class="btn">Get started</a>
+                <p>1 link · 50 responses</p>
+                <a href="/signup">Get started</a>
             </div>
             <div class="plan pro">
                 <h3>Pro</h3>
                 <div class="price">$19</div>
-                <div class="per">per month</div>
-                <ul>
-                    <li>Everything in Free</li>
-                    <li>Remove branding</li>
-                    <li>Unlimited responses</li>
-                    <li>AI reply drafts</li>
-                    <li>Testimonial cards</li>
-                    <li>Analytics & issue tracking</li>
-                </ul>
-                <a href="/signup" class="btn">Start Pro</a>
+                <p>Unlimited · AI · Testimonials</p>
+                <a href="/signup">Start Pro</a>
             </div>
             <div class="plan">
                 <h3>Scale</h3>
                 <div class="price">$79</div>
-                <div class="per">per month</div>
-                <ul>
-                    <li>Everything in Pro</li>
-                    <li>Up to 10 links</li>
-                    <li>Team members</li>
-                    <li>Custom domains</li>
-                    <li>Priority support</li>
-                </ul>
-                <a href="/signup" class="btn">Start Scale</a>
+                <p>10 links · Teams</p>
+                <a href="/signup">Start Scale</a>
             </div>
         </div>
     </section>
-
-    <footer class="footer">
-        reevue
-    </footer>
 </body>
 </html>
