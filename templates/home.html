@@ -3,67 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Review Pages — Collect feedback the simple way</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Review Pages — One link for customer feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #ffffff; color: #1a1a1a; line-height: 1.5; }
-        .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; max-width: 1100px; margin: 0 auto; }
-        .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.3px; }
-        .nav a { text-decoration: none; color: #1a1a1a; font-weight: 500; margin-left: 24px; font-size: 15px; }
-        .nav .btn { background: #005841; color: white; padding: 10px 18px; border-radius: 10px; }
-        .hero { text-align: center; padding: 80px 20px 60px; max-width: 720px; margin: 0 auto; }
-        .hero h1 { font-size: 48px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
-        .hero p { font-size: 18px; color: #555; margin-bottom: 32px; }
-        .hero-btns a { display: inline-block; padding: 14px 28px; border-radius: 12px; font-weight: 600; text-decoration: none; margin: 0 8px; }
-        .hero-btns .primary { background: #005841; color: white; }
-        .hero-btns .secondary { background: #f4f4f4; color: #1a1a1a; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1000px; margin: 40px auto 80px; padding: 0 20px; }
-        .feature { background: #fafafa; border-radius: 16px; padding: 28px 24px; }
-        .feature h3 { font-size: 17px; margin-bottom: 8px; }
-        .feature p { font-size: 14px; color: #666; }
-        .footer { text-align: center; padding: 40px 20px; color: #999; font-size: 13px; border-top: 1px solid #f0f0f0; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: #111; line-height: 1.5; }
+        .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 32px; max-width: 1120px; margin: 0 auto; }
+        .logo { font-weight: 700; font-size: 17px; }
+        .nav-links a { text-decoration: none; color: #111; font-weight: 500; font-size: 14.5px; margin-left: 28px; }
+        .nav-links .cta { background: #111; color: #fff; padding: 9px 16px; border-radius: 8px; }
+        .hero { text-align: center; padding: 100px 20px 80px; max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: 64px; font-weight: 800; letter-spacing: -2.5px; line-height: 0.95; margin-bottom: 20px; }
+        .hero .sub { font-size: 20px; color: #444; max-width: 520px; margin: 0 auto 36px; }
+        .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .hero-cta a { padding: 14px 26px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15.5px; }
+        .hero-cta .primary { background: #111; color: #fff; }
+        .hero-cta .secondary { background: #f5f5f5; color: #111; }
+        .social-proof { text-align: center; font-size: 14px; color: #666; margin-top: 28px; }
+        .section { padding: 80px 20px; max-width: 1080px; margin: 0 auto; }
+        .section h2 { font-size: 36px; font-weight: 700; letter-spacing: -1px; text-align: center; margin-bottom: 12px; }
+        .section .lead { text-align: center; color: #555; font-size: 17px; max-width: 560px; margin: 0 auto 48px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .card { background: #fafafa; border-radius: 16px; padding: 28px 24px; }
+        .card h3 { font-size: 17px; margin-bottom: 8px; }
+        .card p { font-size: 14.5px; color: #555; }
+        .footer { text-align: center; padding: 48px 20px; color: #999; font-size: 13px; border-top: 1px solid #f0f0f0; }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 42px; }
+            .nav { padding: 16px 20px; }
+        }
     </style>
 </head>
 <body>
     <nav class="nav">
         <div class="logo">Review Pages</div>
-        <div>
+        <div class="nav-links">
             <a href="/login">Log in</a>
-            <a href="/signup" class="btn">Get your page</a>
+            <a href="/signup" class="cta">Get started free</a>
         </div>
     </nav>
 
     <section class="hero">
-        <h1>Collect feedback.<br>The simple way.</h1>
-        <p>One clean link for every business. Customers leave private feedback. You decide what happens next — fix issues or turn great comments into public reviews and testimonials.</p>
-        <div class="hero-btns">
+        <h1>One link for<br>customer feedback.</h1>
+        <p class="sub">Share a clean page. Collect private feedback. Turn great comments into public reviews and testimonials — without the complexity.</p>
+        <div class="hero-cta">
             <a href="/signup" class="primary">Create your free page</a>
             <a href="/login" class="secondary">Log in</a>
         </div>
+        <div class="social-proof">Simple enough for any business. Powerful enough to protect your reputation.</div>
     </section>
 
-    <section class="features">
-        <div class="feature">
-            <h3>Unique shareable link</h3>
-            <p>Like Linktree, but for reviews. One URL you can put in your email signature, SMS, QR codes, or bio.</p>
+    <section class="section">
+        <h2>More than a review request</h2>
+        <p class="lead">One page that handles feedback, issue recovery, and marketing — all in one place.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Your own unique link</h3>
+                <p>Put it in your email signature, text messages, QR codes, or social bio. One link does the work.</p>
+            </div>
+            <div class="card">
+                <h3>Private feedback first</h3>
+                <p>Customers tell you what they think. You see it immediately and decide what happens next.</p>
+            </div>
+            <div class="card">
+                <h3>Request public reviews</h3>
+                <p>When the feedback is good, send them to Google, Trustpilot, Facebook, or wherever you collect reviews.</p>
+            </div>
+            <div class="card">
+                <h3>Testimonial cards</h3>
+                <p>Turn approved feedback into clean images you can post on social media in one click.</p>
+            </div>
+            <div class="card">
+                <h3>Resolve issues privately</h3>
+                <p>Track low ratings, add notes, and mark problems solved before they become public reviews.</p>
+            </div>
+            <div class="card">
+                <h3>Built for real businesses</h3>
+                <p>Cafes, trades, clinics, agencies, and local services. No complicated setup required.</p>
+            </div>
         </div>
-        <div class="feature">
-            <h3>Private feedback first</h3>
-            <p>Customers share their experience with you directly. You stay in control of what goes public.</p>
-        </div>
-        <div class="feature">
-            <h3>Turn good feedback into marketing</h3>
-            <p>Request public reviews on Google, Trustpilot, or Facebook. Generate testimonial cards in one click.</p>
-        </div>
-        <div class="feature">
-            <h3>Track and resolve issues</h3>
-            <p>See low ratings immediately, add notes, and mark problems as resolved. Keep your reputation clean.</p>
-        </div>
+    </section>
+
+    <section class="section" style="text-align:center; padding-top: 20px;">
+        <h2>Start in under a minute</h2>
+        <p class="lead">Claim your link. Share it. See feedback come in.</p>
+        <a href="/signup" style="display:inline-block; background:#111; color:#fff; padding:14px 28px; border-radius:10px; text-decoration:none; font-weight:600;">Get your free page</a>
     </section>
 
     <footer class="footer">
-        Review Pages — Simple feedback collection for businesses
+        Review Pages
     </footer>
 </body>
 </html>
